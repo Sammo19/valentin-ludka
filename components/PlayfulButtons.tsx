@@ -158,6 +158,8 @@ export default function PlayfulButtons({ onYes }: PlayfulButtonsProps) {
               onTouchStart={moveNoButton}
               className="absolute px-12 py-6 bg-gradient-to-r from-gray-400 to-gray-500 text-white text-2xl font-bold rounded-full shadow-lg transition-all duration-300"
               style={{
+                left: '60%',
+                top: '50%',
                 transform: `translate(${noButtonPosition.x}px, ${noButtonPosition.y}px) scale(${noButtonSize})`,
                 transition: 'transform 0.3s ease-out',
               }}
