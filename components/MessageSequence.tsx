@@ -24,12 +24,17 @@ const messages = [
   },
   {
     id: 4,
+    text: "Si pre mňa enough",
+    subtitle: "nechcem nič viac ani nikoho iného len teba 💖",
+  },
+  {
+    id: 5,
     text: "Si moje naj-cute, naj-funny, naj-všetko",
     subtitle: "A bez teba by som bol stratený 🧭💕",
     hasEasterEgg: true,
   },
   {
-    id: 5,
+    id: 6,
     text: "Takže... Budeš so mnou oslavovať Valentína?",
     subtitle: "💕",
   },
