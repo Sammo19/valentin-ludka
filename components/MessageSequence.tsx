@@ -14,7 +14,7 @@ const messages = [
   },
   {
     id: 2,
-    text: "Si úžasná, krásna, vtipná a múdra",
+    text: "Si úžasná, najkrajšia na svete, vtipná a múdra",
     subtitle: "A to sú len tie základné veci 🌟",
   },
   {
