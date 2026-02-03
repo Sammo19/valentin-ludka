@@ -1,26 +1,31 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Valentine Color Palette */
+  --color-valentine-dark-red: #8B0000;
+  --color-valentine-bright-red: #DC143C;
+  --color-valentine-red: #FF0000;
+  --color-valentine-pink: #FF69B4;
+  --color-valentine-light-pink: #FFC0CB;
+  --color-valentine-dark-pink: #C71585;
+  --color-valentine-gold: #FFD700;
+  --color-valentine-dark-gold: #DAA520;
+
+  /* Font Families */
+  --font-family-serif: var(--font-playfair), serif;
+  --font-family-sans: var(--font-poppins), sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-black text-white overflow-x-hidden;
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-valentine-gold to-valentine-dark-gold bg-clip-text text-transparent;
+  }
 }
