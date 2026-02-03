@@ -37,7 +37,7 @@ export default function PlayfulButtons({ onYes }: PlayfulButtonsProps) {
 
   const [currentMessage, setCurrentMessage] = useState(0);
 
-  // Generate random position for No button
+  // Generate random position for No button (avoiding Yes button)
   const moveNoButton = () => {
     if (!noButtonRef.current) return;
 
@@ -50,8 +50,25 @@ export default function PlayfulButtons({ onYes }: PlayfulButtonsProps) {
     const maxX = containerRect.width - buttonRect.width - 40;
     const maxY = containerRect.height - buttonRect.height - 40;
 
-    const newX = Math.random() * maxX - maxX / 2;
-    const newY = Math.random() * maxY - maxY / 2;
+    // Generate position that avoids the center (where Yes button is)
+    let newX, newY;
+    let attempts = 0;
+    const minDistance = 150 * yesButtonSize; // Minimum distance from center, scales with Yes button
+
+    do {
+      newX = Math.random() * maxX - maxX / 2;
+      newY = Math.random() * maxY - maxY / 2;
+
+      // Calculate distance from center (where Yes button is)
+      const distance = Math.sqrt(newX * newX + newY * newY);
+
+      // If far enough from center, use this position
+      if (distance > minDistance) {
+        break;
+      }
+
+      attempts++;
+    } while (attempts < 20); // Try up to 20 times
 
     setNoButtonPosition({ x: newX, y: newY });
     setHoverCount(prev => prev + 1);
