@@ -20,7 +20,7 @@ const messages = [
   {
     id: 3,
     text: "Milujem každú sekundu s tebou",
-    subtitle: "Aj keď ma biješ, keď hráme Mario Party 🎮😄",
+    subtitle: "aj keď ma kušeš a štucháš len tak 😄",
   },
   {
     id: 4,
@@ -31,7 +31,7 @@ const messages = [
   {
     id: 5,
     text: "Takže... Budeš so mnou oslavovať Valentína?",
-    subtitle: "Prosím povedz áno, lebo som si dal s týmto záležať 🙏💖",
+    subtitle: "💕",
   },
 ];
 
@@ -147,7 +147,25 @@ export default function MessageSequence({ onComplete }: MessageSequenceProps) {
       <div className="relative z-10 text-center px-4 max-w-4xl">
         {/* Main text with typewriter */}
         <h1 className="font-serif text-3xl md:text-5xl lg:text-6xl font-bold text-purple-600 mb-6 min-h-[4rem] leading-tight">
-          {displayedText}
+          {currentMessage.hasEasterEgg ? (
+            <>
+              {displayedText.split('naj-cute').map((part, index) => (
+                <span key={index}>
+                  {part}
+                  {index < displayedText.split('naj-cute').length - 1 && (
+                    <span
+                      className="cursor-pointer hover:text-pink-600 transition-colors"
+                      onClick={handleEasterEggClick}
+                    >
+                      naj-cute
+                    </span>
+                  )}
+                </span>
+              ))}
+            </>
+          ) : (
+            displayedText
+          )}
           {!isTypingComplete && displayedText.length < currentMessage.text.length && (
             <span className="animate-pulse">|</span>
           )}
@@ -189,17 +207,10 @@ export default function MessageSequence({ onComplete }: MessageSequenceProps) {
           </div>
         )}
 
-        {/* Easter egg clickable text for message 4 */}
-        {currentMessage.hasEasterEgg && (
-          <div
-            className="inline-block cursor-pointer select-none"
-            onClick={handleEasterEggClick}
-          >
-            {showEasterEgg && (
-              <div className="mb-4 bg-purple-600 text-white px-6 py-3 rounded-full text-lg font-semibold animate-bounce shadow-lg">
-                A ty si moje naj-naj-NAJ všetko! 😍💕✨
-              </div>
-            )}
+        {/* Easter egg message */}
+        {showEasterEgg && (
+          <div className="mb-4 bg-purple-600 text-white px-6 py-3 rounded-full text-lg font-semibold animate-bounce shadow-lg">
+            A ty si moje naj-naj-NAJ všetko! 😍💕✨
           </div>
         )}
 

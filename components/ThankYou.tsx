@@ -16,8 +16,8 @@ interface ConfettiPiece {
   size: number;
 }
 
-// Konami code: up, up, down, down, left, right, left, right, b, a
-const KONAMI_CODE = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+// Arrow keys only
+const KONAMI_CODE = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight'];
 
 export default function ThankYou({ onRestart }: ThankYouProps) {
   const [confetti, setConfetti] = useState<ConfettiPiece[]>([]);
@@ -151,7 +151,7 @@ export default function ThankYou({ onRestart }: ThankYouProps) {
         </h1>
 
         <p className="text-2xl md:text-3xl text-purple-600 mb-6 leading-relaxed">
-          Teším sa na najkrajší Valentín s najkrajšou dievčinou! 💕
+          Teším sa na najkrajší Valentín s najkrajšou princeznou! 💕
         </p>
 
         <p className="text-xl md:text-2xl text-purple-500 mb-12 font-light">
@@ -188,16 +188,13 @@ export default function ThankYou({ onRestart }: ThankYouProps) {
 
         {/* Konami code hint */}
         <p className="text-sm text-purple-400 italic mt-8">
-          (Skús Konami Code: ↑ ↑ ↓ ↓ ← → ← → B A)
+          (Skús Konami Code: ↑ ↑ ↓ ↓ ← → ← →)
         </p>
 
         {/* Footer */}
         <div className="mt-12 pt-8 border-t border-purple-200">
-          <p className="text-lg text-purple-500 mb-2">
+          <p className="text-lg text-purple-500">
             Made with 💕 by tvoj Samko
-          </p>
-          <p className="text-sm text-purple-400">
-            Valentín 2026 ✨
           </p>
         </div>
       </div>

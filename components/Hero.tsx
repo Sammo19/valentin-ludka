@@ -88,7 +88,7 @@ export default function Hero({ onContinue }: HeroProps) {
 
         {/* Main heading */}
         <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold text-rose-600 mb-6 animate-fade-in">
-          Ahojte Ľudka!
+          Ahoj Ľudka!
         </h1>
 
         {/* Subheading */}

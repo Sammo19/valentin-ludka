@@ -87,7 +87,7 @@ export default function Finale({ onComplete }: FinaleProps) {
           </div>
 
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-amber-600 mb-6">
-            Tak teda...
+            Tak teda... to bude
           </h1>
 
           <p className="text-2xl md:text-3xl text-amber-500 mb-6 font-light leading-relaxed">
