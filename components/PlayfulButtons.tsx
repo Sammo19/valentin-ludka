@@ -155,23 +155,11 @@ export default function PlayfulButtons({ onYes }: PlayfulButtonsProps) {
               Nie 😔
             </button>
           )}
-
-          {/* Message when No button disappears */}
-          {!noButtonVisible && (
-            <div className="absolute animate-fade-in">
-              <p className="text-xl text-rose-500 font-semibold mb-4">
-                Vidíš? Ani &quot;Nie&quot; tlačidlo ťa neopustilo tak ako ja! 😄
-              </p>
-              <p className="text-lg text-rose-400">
-                (Tak čo, bude to Áno? 👉👈)
-              </p>
-            </div>
-          )}
         </div>
 
         {/* Sad message that changes */}
         <div className="min-h-[3rem] mb-8">
-          {hoverCount > 0 && (
+          {hoverCount > 0 && noButtonVisible && (
             <p
               key={currentMessage}
               className="text-2xl text-rose-500 animate-bounce-in font-medium"
@@ -180,6 +168,18 @@ export default function PlayfulButtons({ onYes }: PlayfulButtonsProps) {
             </p>
           )}
         </div>
+
+        {/* Message when No button disappears */}
+        {!noButtonVisible && (
+          <div className="mb-8 animate-fade-in">
+            <p className="text-xl text-rose-500 font-semibold mb-4">
+              Vidíš? Ani &quot;Nie&quot; tlačidlo ťa neopustilo tak ako ja! 😄
+            </p>
+            <p className="text-lg text-rose-400">
+              (Tak čo, bude to Áno? 👉👈)
+            </p>
+          </div>
+        )}
 
         {/* Hint text */}
         {hoverCount === 0 && (
