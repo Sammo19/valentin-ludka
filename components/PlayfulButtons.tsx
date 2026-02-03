@@ -124,20 +124,8 @@ export default function PlayfulButtons({ onYes }: PlayfulButtonsProps) {
           Budeš so mnou na Valentína?
         </h1>
 
-        {/* Sad message that changes */}
-        <div className="min-h-[2rem] mb-12">
-          {hoverCount > 0 && (
-            <p
-              key={currentMessage}
-              className="text-2xl text-rose-500 animate-bounce-in font-medium"
-            >
-              {sadMessages[currentMessage]}
-            </p>
-          )}
-        </div>
-
         {/* Buttons container */}
-        <div className="relative h-64 flex items-center justify-center gap-8">
+        <div className="relative h-64 flex items-center justify-center gap-8 mb-8">
           {/* Yes button */}
           <button
             onClick={handleYesClick}
@@ -178,6 +166,18 @@ export default function PlayfulButtons({ onYes }: PlayfulButtonsProps) {
                 (Tak čo, bude to Áno? 👉👈)
               </p>
             </div>
+          )}
+        </div>
+
+        {/* Sad message that changes */}
+        <div className="min-h-[3rem] mb-8">
+          {hoverCount > 0 && (
+            <p
+              key={currentMessage}
+              className="text-2xl text-rose-500 animate-bounce-in font-medium"
+            >
+              {sadMessages[currentMessage]}
+            </p>
           )}
         </div>
 
