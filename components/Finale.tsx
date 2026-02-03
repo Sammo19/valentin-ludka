@@ -20,15 +20,9 @@ export default function Finale({ onComplete }: FinaleProps) {
   const [showButton, setShowButton] = useState(false);
   const [dealHoverCount, setDealHoverCount] = useState(0);
   const [showDealEasterEgg, setShowDealEasterEgg] = useState(false);
-  const [sparkles, setSparkles] = useState<Sparkle[]>([]);
 
-  useEffect(() => {
-    // Stagger the appearance of sections
-    setTimeout(() => setShowSection1(true), 500);
-    setTimeout(() => setShowSection2(true), 1500);
-    setTimeout(() => setShowButton(true), 2500);
-
-    // Generate golden sparkles
+  // Generate golden sparkles once during initial render
+  const [sparkles] = useState<Sparkle[]>(() => {
     const newSparkles: Sparkle[] = [];
     for (let i = 0; i < 30; i++) {
       newSparkles.push({
@@ -39,7 +33,14 @@ export default function Finale({ onComplete }: FinaleProps) {
         delay: Math.random() * 5,
       });
     }
-    setSparkles(newSparkles);
+    return newSparkles;
+  });
+
+  useEffect(() => {
+    // Stagger the appearance of sections
+    setTimeout(() => setShowSection1(true), 500);
+    setTimeout(() => setShowSection2(true), 1500);
+    setTimeout(() => setShowButton(true), 2500);
   }, []);
 
   const handleDealHover = () => {
@@ -175,7 +176,7 @@ export default function Finale({ onComplete }: FinaleProps) {
 
             {dealHoverCount === 0 && (
               <p className="mt-6 text-sm text-amber-400 italic">
-                (Skús si ponahádzať myšou na "Deal?" 👆)
+                (Skús si ponahádzať myšou na &quot;Deal?&quot; 👆)
               </p>
             )}
           </div>

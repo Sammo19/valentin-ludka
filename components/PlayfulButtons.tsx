@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useRef } from 'react';
 
 interface PlayfulButtonsProps {
   onYes: () => void;
@@ -170,7 +170,7 @@ export default function PlayfulButtons({ onYes }: PlayfulButtonsProps) {
           {!noButtonVisible && (
             <div className="absolute animate-fade-in">
               <p className="text-xl text-rose-500 font-semibold mb-4">
-                Vidíš? Ani "Nie" tlačidlo ťa neopustilo tak ako ja! 😄
+                Vidíš? Ani &quot;Nie&quot; tlačidlo ťa neopustilo tak ako ja! 😄
               </p>
               <p className="text-lg text-rose-400">
                 (Tak čo, bude to Áno? 👉👈)
@@ -182,7 +182,7 @@ export default function PlayfulButtons({ onYes }: PlayfulButtonsProps) {
         {/* Hint text */}
         {hoverCount === 0 && (
           <p className="mt-12 text-sm text-rose-400 animate-fade-in-delay italic">
-            (Skús to "Nie" tlačidlo... Ak sa odvážiš 😏)
+            (Skús to &quot;Nie&quot; tlačidlo... Ak sa odvážiš 😏)
           </p>
         )}
 

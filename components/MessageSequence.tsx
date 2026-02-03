@@ -219,7 +219,7 @@ export default function MessageSequence({ onComplete }: MessageSequenceProps) {
         {/* Easter egg hint for message 4 */}
         {currentMessage.hasEasterEgg && isTypingComplete && easterEggClicks === 0 && (
           <p className="mt-6 text-sm text-purple-400 animate-fade-in italic">
-            (Psst... skús 3x kliknúť na "naj-cute" v texte ↑)
+            (Psst... skús 3x kliknúť na &quot;naj-cute&quot; v texte ↑)
           </p>
         )}
 

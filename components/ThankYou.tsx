@@ -16,19 +16,27 @@ interface ConfettiPiece {
   size: number;
 }
 
+// Konami code: up, up, down, down, left, right, left, right, b, a
+const KONAMI_CODE = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+
 export default function ThankYou({ onRestart }: ThankYouProps) {
   const [confetti, setConfetti] = useState<ConfettiPiece[]>([]);
-  const [showMessage, setShowMessage] = useState(false);
-  const [konamiSequence, setKonamiSequence] = useState<string[]>([]);
   const [showKonamiEasterEgg, setShowKonamiEasterEgg] = useState(false);
   const confettiIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const konamiSequenceRef = useRef<string[]>([]);
 
-  // Konami code: up, up, down, down, left, right, left, right, b, a
-  const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+  // Generate floating hearts positions once
+  const [floatingHearts] = useState(() =>
+    Array.from({ length: 15 }).map((_, i) => ({
+      id: i,
+      left: Math.random() * 100,
+      duration: 15 + Math.random() * 10,
+      delay: Math.random() * 5,
+    }))
+  );
 
   // Generate confetti continuously
   useEffect(() => {
-    setShowMessage(true);
 
     const generateConfetti = () => {
       const colors = ['#ec4899', '#f43f5e', '#ef4444', '#f97316', '#fbbf24', '#a855f7', '#3b82f6', '#10b981'];
@@ -70,24 +78,20 @@ export default function ThankYou({ onRestart }: ThankYouProps) {
   // Konami code listener
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      setKonamiSequence(prev => {
-        const newSequence = [...prev, e.key];
-        const relevantSequence = newSequence.slice(-konamiCode.length);
+      konamiSequenceRef.current = [...konamiSequenceRef.current, e.key];
+      const relevantSequence = konamiSequenceRef.current.slice(-KONAMI_CODE.length);
 
-        // Check if the sequence matches
-        if (relevantSequence.length === konamiCode.length) {
-          const matches = relevantSequence.every((key, index) => key === konamiCode[index]);
-          if (matches) {
-            setShowKonamiEasterEgg(true);
-            setTimeout(() => {
-              setShowKonamiEasterEgg(false);
-            }, 5000);
-            return [];
-          }
+      // Check if the sequence matches
+      if (relevantSequence.length === KONAMI_CODE.length) {
+        const matches = relevantSequence.every((key, index) => key === KONAMI_CODE[index]);
+        if (matches) {
+          setShowKonamiEasterEgg(true);
+          setTimeout(() => {
+            setShowKonamiEasterEgg(false);
+          }, 5000);
+          konamiSequenceRef.current = [];
         }
-
-        return newSequence;
-      });
+      }
     };
 
     window.addEventListener('keydown', handleKeyDown);
@@ -135,11 +139,7 @@ export default function ThankYou({ onRestart }: ThankYouProps) {
       )}
 
       {/* Main content */}
-      <div
-        className={`relative z-10 text-center px-4 max-w-4xl transition-all duration-1000 ${
-          showMessage ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-        }`}
-      >
+      <div className="relative z-10 text-center px-4 max-w-4xl transition-all duration-1000 opacity-100 translate-y-0">
         {/* Large heart */}
         <div className="text-9xl mb-8 animate-pulse">
           💖
@@ -170,7 +170,7 @@ export default function ThankYou({ onRestart }: ThankYouProps) {
         {/* Love message */}
         <div className="bg-white/50 backdrop-blur-sm rounded-2xl p-8 mb-12 shadow-lg">
           <p className="text-2xl font-serif text-pink-600 mb-4">
-            "Milujem ťa po Mesiac a späť"
+            &quot;Milujem ťa po Mesiac a späť&quot;
           </p>
           <p className="text-lg text-purple-500 italic">
             (A to je veľmi-veľmi-veľmi ďaleko 🌙✨)
@@ -204,14 +204,14 @@ export default function ThankYou({ onRestart }: ThankYouProps) {
 
       {/* Decorative floating hearts */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {Array.from({ length: 15 }).map((_, i) => (
+        {floatingHearts.map((heart) => (
           <div
-            key={i}
+            key={heart.id}
             className="absolute text-4xl animate-float opacity-20"
             style={{
-              left: `${Math.random() * 100}%`,
-              animationDuration: `${15 + Math.random() * 10}s`,
-              animationDelay: `${Math.random() * 5}s`,
+              left: `${heart.left}%`,
+              animationDuration: `${heart.duration}s`,
+              animationDelay: `${heart.delay}s`,
             }}
           >
             💕
